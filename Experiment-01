@@ -1,0 +1,24 @@
+EXPERIMENT 1: Installing Kafka on a Single Node using Docker
+============================================================
+
+STEP 1: Open Command Prompt / Terminal and verify Docker & Python are installed
+Run:
+    docker --version
+    docker compose version
+    python --version
+
+STEP 2: Pull the official Apache Kafka Docker image
+Run:
+    docker pull apache/kafka:4.3.1
+
+STEP 3: Create and run the Kafka container (exposing port 9092 to your host)
+Run:
+    docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1
+
+STEP 4: Verify the container is running (or restart it later)
+Run:
+    docker start kafka
+    docker ps
+
+Expected Output:
+- Container named 'kafka' with image 'apache/kafka:4.3.1' showing STATUS 'Up' and PORTS '0.0.0.0:9092->9092/tcp'.
