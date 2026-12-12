@@ -1,0 +1,36 @@
+EXPERIMENT 2: Single-Node, Single-Broker Kafka Setup & Python Producer/Consumer
+===============================================================================
+Files included in this folder:
+- create_topic.py
+- list_topic.py
+- producer.py
+- consumer.py
+
+STEP 1: Make sure the single-node Kafka container from Experiment 1 is running
+Run:
+    docker start kafka
+    docker ps
+
+STEP 2: Open a terminal inside this folder (Experiment_2_Python_Producer_Consumer) and set up a virtual environment
+Run:
+    python -m venv venv
+    venv\Scripts\activate
+    pip install kafka-python
+
+STEP 3: Create and verify the topic ('college-topic')
+Run:
+    python create_topic.py
+    python list_topic.py
+
+STEP 4: Start the Consumer in Terminal 1 (leave it running)
+Run:
+    python consumer.py
+
+STEP 5: Open a SECOND terminal inside this folder, activate venv, and run the Producer
+Run:
+    venv\Scripts\activate
+    python producer.py
+
+Expected Output:
+- Terminal 2 (Producer) prints 'Sent: ...' and 'All messages sent successfully!'.
+- Terminal 1 (Consumer) immediately receives and prints the decoded messages.
