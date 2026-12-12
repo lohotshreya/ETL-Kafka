@@ -1,0 +1,20 @@
+EXPERIMENT 4: Data Processing with Apache Spark using PySpark
+=============================================================
+Files included in this folder:
+- pyspark_etl.py
+
+Prerequisites:
+- Python 3 installed
+- Java (JDK 8/11/17) installed and JAVA_HOME configured (required by Spark locally)
+
+STEP 1: Open a terminal inside this folder (Experiment_4_PySpark_Data_Processing) and install PySpark
+Run:
+    python -m venv venv
+    venv\Scripts\activate
+    pip install pyspark
+
+STEP 2: Execute the PySpark ETL script
+Run:
+    python pyspark_etl.py
+
+(Alternatively, copy each section of pyspark_etl.py into separate Jupyter Notebook / VS Code cells to inspect outputs step-by-step.)
