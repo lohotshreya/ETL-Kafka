@@ -1,0 +1,28 @@
+EXPERIMENT 5: Word Count Stream Processing on the Three-Broker Kafka Cluster
+============================================================================
+Files included in this folder:
+- word_producer.py
+- word_count.py
+
+STEP 1: Make sure the 3-broker cluster from Experiment 3 is running
+In Experiment_3_Multi_Broker_Cluster_Compose folder, run:
+    docker compose up -d
+
+STEP 2: Open a terminal inside this folder (Experiment_5_Kafka_Stream_Word_Count) and install kafka-python-ng
+Run:
+    python -m venv venv
+    venv\Scripts\activate
+    pip install kafka-python-ng
+
+STEP 3: Start the Producer in Terminal 1 (type sentences and press Enter; type 'exit' to quit)
+Run:
+    python word_producer.py
+
+STEP 4: Open Terminal 2 in this folder, activate venv, and start the Word Count Stream Processor
+Run:
+    venv\Scripts\activate
+    python word_count.py
+
+STEP 5: Open Terminal 3 inside Experiment_3_Multi_Broker_Cluster_Compose folder to read live counts from 'word-counts' topic
+Run:
+    docker compose exec kafka-1 /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka-1:19092 --topic word-counts --from-beginning
