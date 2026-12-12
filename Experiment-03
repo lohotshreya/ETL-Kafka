@@ -1,0 +1,33 @@
+EXPERIMENT 3: Multi-Broker Kafka Cluster using Docker Compose
+==============================================================
+Files included in this folder:
+- compose.yaml
+
+STEP 1: Open a terminal inside this folder (Experiment_3_Multi_Broker_Cluster_Compose)
+(Optional: stop single-broker container from Exp 1 first with 'docker stop kafka')
+
+STEP 2: Start all 3 Kafka brokers in detached mode
+Run:
+    docker compose up -d
+
+STEP 3: Verify logs, running containers, and resolved configuration
+Run:
+    docker compose logs --tail=20
+    docker compose ps
+    docker compose config
+
+STEP 4: Create a replicated topic ('college-multi-broker') with 3 partitions & replication factor 3
+Run:
+    docker compose exec kafka-1 /opt/kafka/bin/kafka-topics.sh --create --topic college-multi-broker --partitions 3 --replication-factor 3 --bootstrap-server localhost:19092
+
+STEP 5: Describe the topic to inspect Partition Leaders, Replicas, and ISR
+Run:
+    docker compose exec kafka-1 /opt/kafka/bin/kafka-topics.sh --describe --topic college-multi-broker --bootstrap-server localhost:19092
+
+STEP 6: Open Terminal 1 and send messages using the console producer (type lines, Ctrl+C to exit)
+Run:
+    docker compose exec kafka-1 /opt/kafka/bin/kafka-console-producer.sh --topic college-multi-broker --bootstrap-server kafka-1:19092
+
+STEP 7: Open Terminal 2 (in this same folder) and read messages using the console consumer
+Run:
+    docker compose exec kafka-1 /opt/kafka/bin/kafka-console-consumer.sh --topic college-multi-broker --bootstrap-server kafka-1:19092 --from-beginning
